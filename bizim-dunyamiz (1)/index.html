@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover → notch/safe-area env() çalışsın -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+
+    <title>Bizim Dünyamız</title>
+    <meta name="description" content="Çiftler için ortak anılar, hedefler, oyunlar ve ilerleme dünyası." />
+
+    <!-- Tema rengi (durum çubuğu / Android adres çubuğu) -->
+    <meta name="theme-color" content="#FBF7F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15110F" media="(prefers-color-scheme: dark)" />
+
+    <!-- iOS standalone -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Bizim Dünyamız" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+    <!-- PWA manifest -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon-192.png" />
+
+    <!-- Fontlar tek noktadan (modüllerdeki @import'lar tekrarsız; SW bunları cache'ler) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      html, body, #root { height: 100%; margin: 0; }
+      body {
+        background: #FBF7F2;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;            /* APK/PWA'da aşırı kaydırma bounce'unu engelle */
+        -webkit-user-select: none; user-select: none;  /* uygulama hissi */
+      }
+      @media (prefers-color-scheme: dark) { body { background: #15110F; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Vite/CRA giriş noktası -->
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Service Worker kaydı (yalnızca production) -->
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/service-worker.js").catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
